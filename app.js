@@ -14,7 +14,16 @@ function renderCategory(index) {
  document.querySelector('#category-count').textContent = `${String(index+1).padStart(2,'0')} / ${String(catalog.length).padStart(2,'0')}`;
  categoryBox.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
  list.replaceChildren();
+ let previousSubgroup = '';
  group.items.forEach(row=>{
+  const subgroup = row.subgroup || '';
+  if (subgroup && subgroup !== previousSubgroup) {
+   const heading = document.createElement('p');
+   heading.className = 'price-subheading';
+   heading.textContent = subgroup;
+   list.append(heading);
+  }
+  previousSubgroup = subgroup;
   const item=document.createElement('div');item.className='price-row';
   const info=document.createElement('div'),name=document.createElement('h4'),detail=document.createElement('small'),button=document.createElement('button');
   name.textContent=row.name; detail.textContent=row.detail;button.textContent=money(row);

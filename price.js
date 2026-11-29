@@ -20,7 +20,13 @@ function element(tag, text, className) {
   const section = element('section');
   section.append(element('h3', group.title));
   if (group.description) section.append(element('p', group.description));
+  let previousSubgroup = '';
   group.items.forEach(row => {
+   const subgroup = row.subgroup || '';
+   if (subgroup && subgroup !== previousSubgroup) {
+    section.append(element('p', subgroup, 'price-subheading'));
+   }
+   previousSubgroup = subgroup;
    const item = element('div', '', 'price-row');
    const info = element('div');
    info.append(element('h4', row.name));
